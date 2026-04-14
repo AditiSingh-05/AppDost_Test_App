@@ -45,8 +45,8 @@ fun FoodDashBottomBar(
             val isSelected = when (item.label) {
                 "Home" -> currentRoute?.contains("HomeRoute") == true
                 "Search" -> currentRoute?.contains("SearchRoute") == true || currentRoute?.contains("CategoryRoute") == true
-                "Orders" -> currentRoute?.contains("OrdersRoute") == true
-                "Account" -> currentRoute?.contains("ProfileRoute") == true
+                "Orders" -> currentRoute?.contains("OrdersRoute") == true || currentRoute?.contains("OrderDetailRoute") == true || currentRoute?.contains("OrderTrackingRoute") == true
+                "Account" -> currentRoute?.contains("ProfileRoute") == true || currentRoute?.contains("EditProfileRoute") == true || currentRoute?.contains("AddressesRoute") == true || currentRoute?.contains("FavoritesRoute") == true || currentRoute?.contains("RewardsRoute") == true || currentRoute?.contains("SettingsRoute") == true || currentRoute?.contains("NotificationsRoute") == true || currentRoute?.contains("PromotionsRoute") == true
                 else -> false
             }
             NavigationBarItem(

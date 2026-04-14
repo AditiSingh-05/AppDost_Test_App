@@ -1,5 +1,6 @@
 package com.example.fooddeliveryapp.ui.components.layout
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -45,7 +46,15 @@ fun FoodDashScaffold(
 
     val hideTopBarRoutes = listOf(
         "LoginRoute", "RegisterRoute", "ForgotPasswordRoute",
-        "VerifyEmailRoute", "OnboardingRoute", "ItemDetailRoute"
+        "VerifyEmailRoute", "OnboardingRoute", "ItemDetailRoute",
+        "CartRoute", "SettingsRoute", "EditProfileRoute",
+        "AddressesRoute", "FavoritesRoute", "RewardsRoute",
+        "NotificationsRoute", "PromotionsRoute", "HelpRoute",
+        "FaqRoute", "ContactRoute", "HelpArticleRoute",
+        "AboutRoute", "PrivacyRoute", "TermsRoute",
+        "OrderDetailRoute", "OrderTrackingRoute",
+        "CheckoutRoute", "OrderConfirmationRoute",
+        "CategoryRoute"
     )
 
     val showTopBar = currentRoute != null && hideTopBarRoutes.none { currentRoute.contains(it) }
@@ -54,9 +63,21 @@ fun FoodDashScaffold(
         topBar = {
             if (showTopBar) {
                 FoodDashTopBar(
-                    onSearchClick = { navController.navigate(SearchRoute) },
+                    onSearchClick = {
+                        navController.navigate(SearchRoute) {
+                            popUpTo(navController.graph.startDestinationId) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
                     onNotificationClick = { navController.navigate(NotificationsRoute) },
-                    onCartClick = { navController.navigate(CartRoute) }
+                    onCartClick = {
+                        navController.navigate(CartRoute) {
+                            launchSingleTop = true
+                        }
+                    }
                 )
             }
         },
@@ -67,10 +88,9 @@ fun FoodDashScaffold(
                     onNavigate = { route ->
                         navController.navigate(route) {
                             popUpTo(navController.graph.startDestinationId) {
-                                saveState = true
+                                inclusive = false
                             }
                             launchSingleTop = true
-                            restoreState = true
                         }
                     }
                 )
@@ -79,7 +99,9 @@ fun FoodDashScaffold(
     ) { paddingValues ->
         NavGraph(
             navController = navController,
-            modifier = Modifier.padding(paddingValues),
+            modifier = Modifier
+                .padding(paddingValues)
+                .consumeWindowInsets(paddingValues),
             startDestination = startDestination,
             onThemeChanged = onThemeChanged
         )

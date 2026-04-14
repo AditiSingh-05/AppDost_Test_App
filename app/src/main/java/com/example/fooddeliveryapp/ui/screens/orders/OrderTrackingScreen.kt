@@ -37,6 +37,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -211,22 +212,24 @@ fun OrderTrackingScreen(
                                 )
                             }
                             Spacer(modifier = Modifier.height(16.dp))
+                            val fixedRatingBtnFontSize = with(LocalDensity.current) { 14.dp.toSp() }
                             Button(
                                 onClick = { viewModel.onEvent(TrackingEvent.SubmitRating) },
                                 enabled = uiState.foodRating > 0
                             ) {
-                                Text("Submit Rating")
+                                Text("Submit Rating", fontSize = fixedRatingBtnFontSize, maxLines = 1)
                             }
                         }
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
+                    val fixedReorderBtnFontSize = with(LocalDensity.current) { 14.dp.toSp() }
                     Button(
                         onClick = { viewModel.onEvent(TrackingEvent.Reorder) },
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Text("Reorder", modifier = Modifier.padding(start = 8.dp))
+                        Text("Reorder", fontSize = fixedReorderBtnFontSize, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
 

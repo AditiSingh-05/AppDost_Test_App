@@ -105,19 +105,14 @@ fun HomeScreen(
 
 @Composable
 private fun HeroSection() {
-    Box(
+    Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(180.dp)
-            .background(
-                brush = Brush.horizontalGradient(
-                    colors = listOf(
-                        MaterialTheme.colorScheme.primary,
-                        MaterialTheme.colorScheme.tertiary
-                    )
-                )
-            ),
-        contentAlignment = Alignment.CenterStart
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFFFF8C00)
+        )
     ) {
         Column(modifier = Modifier.padding(24.dp)) {
             Text(

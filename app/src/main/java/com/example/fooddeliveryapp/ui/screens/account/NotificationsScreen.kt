@@ -43,9 +43,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.lerp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.fooddeliveryapp.data.model.Notification
 import com.example.fooddeliveryapp.data.model.NotificationType
@@ -117,6 +121,7 @@ private fun NotificationItem(
     onTap: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val fixedTextDensity = Density(LocalDensity.current.density, fontScale = 1f)
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             if (value != SwipeToDismissBoxValue.Settled) {
@@ -145,15 +150,16 @@ private fun NotificationItem(
         }
     ) {
         val (iconData, iconColor) = getNotificationIconInfo(notification.type)
+        val surfaceColor = MaterialTheme.colorScheme.surface
+        val primaryColor = MaterialTheme.colorScheme.primary
+        val unreadBg = lerp(surfaceColor, primaryColor, 0.08f)
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    if (!notification.isRead)
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.05f)
-                    else
-                        MaterialTheme.colorScheme.surface
+                    if (!notification.isRead) unreadBg
+                    else surfaceColor
                 )
                 .clickable(onClick = onTap)
                 .padding(16.dp),
@@ -174,27 +180,38 @@ private fun NotificationItem(
             }
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = notification.title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = if (!notification.isRead) FontWeight.Bold else FontWeight.Normal
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = notification.body,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalDensity provides fixedTextDensity
+                ) {
+                    Text(
+                        text = notification.title,
+                        fontSize = 14.sp,
+                        fontWeight = if (!notification.isRead) FontWeight.Bold else FontWeight.Normal,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = notification.body,
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
             Spacer(modifier = Modifier.width(8.dp))
             Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = notification.timestamp.toRelativeTime(),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalDensity provides fixedTextDensity
+                ) {
+                    Text(
+                        text = notification.timestamp.toRelativeTime(),
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
                 if (!notification.isRead) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Box(

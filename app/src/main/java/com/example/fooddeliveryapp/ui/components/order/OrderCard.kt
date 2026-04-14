@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -95,6 +96,7 @@ fun OrderCard(
             )
 
             Spacer(modifier = Modifier.height(12.dp))
+            val fixedButtonFontSize = with(LocalDensity.current) { 12.dp.toSp() }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -109,14 +111,14 @@ fun OrderCard(
                     ) {
                         Icon(Icons.Default.LocalShipping, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Track")
+                        Text("Track", fontSize = fixedButtonFontSize, maxLines = 1)
                     }
                 }
                 OutlinedButton(
                     onClick = onViewDetails,
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("View Details")
+                    Text("View Details", fontSize = fixedButtonFontSize, maxLines = 1)
                 }
                 OutlinedButton(
                     onClick = onReorder,
@@ -124,7 +126,7 @@ fun OrderCard(
                 ) {
                     Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Reorder")
+                    Text("Reorder", fontSize = fixedButtonFontSize, maxLines = 1)
                 }
             }
         }

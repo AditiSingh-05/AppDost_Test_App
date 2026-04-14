@@ -44,6 +44,16 @@ import com.example.fooddeliveryapp.ui.theme.ThemeMode
 
 private const val TRANSITION_DURATION = 300
 
+private fun NavHostController.navigateToTab(route: Any) {
+    navigate(route) {
+        popUpTo(graph.startDestinationId) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 fun NavGraph(
     navController: NavHostController,
@@ -127,7 +137,7 @@ fun NavGraph(
             HomeScreen(
                 onNavigateToCategory = { type -> navController.navigate(CategoryRoute(type)) },
                 onNavigateToItem = { id -> navController.navigate(ItemDetailRoute(id)) },
-                onNavigateToSearch = { navController.navigate(SearchRoute) },
+                onNavigateToSearch = { navController.navigateToTab(SearchRoute) },
                 onNavigateToNotifications = { navController.navigate(NotificationsRoute) }
             )
         }
@@ -135,7 +145,7 @@ fun NavGraph(
         composable<SearchRoute> {
             SearchScreen(
                 onNavigateToItem = { id -> navController.navigate(ItemDetailRoute(id)) },
-                onNavigateBack = { navController.popBackStack() }
+                onNavigateBack = { navController.navigateToTab(HomeRoute) }
             )
         }
 
@@ -149,7 +159,11 @@ fun NavGraph(
         composable<ItemDetailRoute> {
             ItemDetailSheet(
                 onNavigateBack = { navController.popBackStack() },
-                onNavigateToCart = { navController.navigate(CartRoute) }
+                onNavigateToCart = {
+                    navController.navigate(CartRoute) {
+                        launchSingleTop = true
+                    }
+                }
             )
         }
 
@@ -158,7 +172,7 @@ fun NavGraph(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToCheckout = { navController.navigate(CheckoutRoute) },
                 onNavigateToItem = { id -> navController.navigate(ItemDetailRoute(id)) },
-                onNavigateToSearch = { navController.navigate(SearchRoute) }
+                onNavigateToSearch = { navController.navigateToTab(SearchRoute) }
             )
         }
 
@@ -183,9 +197,7 @@ fun NavGraph(
                     }
                 },
                 onContinueBrowsing = {
-                    navController.navigate(HomeRoute) {
-                        popUpTo(HomeRoute) { inclusive = true }
-                    }
+                    navController.navigateToTab(HomeRoute)
                 }
             )
         }
@@ -194,7 +206,11 @@ fun NavGraph(
             OrderHistoryScreen(
                 onNavigateToDetail = { id -> navController.navigate(OrderDetailRoute(id)) },
                 onNavigateToTracking = { id -> navController.navigate(OrderTrackingRoute(id)) },
-                onNavigateToCart = { navController.navigate(CartRoute) }
+                onNavigateToCart = {
+                    navController.navigate(CartRoute) {
+                        launchSingleTop = true
+                    }
+                }
             )
         }
 
@@ -204,7 +220,11 @@ fun NavGraph(
                 orderId = route.id,
                 onBack = { navController.popBackStack() },
                 onTrackOrder = { id -> navController.navigate(OrderTrackingRoute(id)) },
-                onReorder = { navController.navigate(CartRoute) },
+                onReorder = {
+                    navController.navigate(CartRoute) {
+                        launchSingleTop = true
+                    }
+                },
                 onHelp = { navController.navigate(HelpRoute) }
             )
         }
@@ -264,7 +284,7 @@ fun NavGraph(
             PromotionsScreen(
                 onBack = { navController.popBackStack() },
                 onUsePromotion = {
-                    navController.navigate(SearchRoute)
+                    navController.navigateToTab(SearchRoute)
                 }
             )
         }

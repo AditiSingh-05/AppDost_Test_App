@@ -22,6 +22,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -40,6 +41,8 @@ fun OrderHistoryScreen(
     val uiState by viewModel.uiState.collectAsState()
     val filters = OrderFilter.entries
 
+    val fixedTabFontSize = with(LocalDensity.current) { 13.dp.toSp() }
+
     Column(modifier = Modifier.fillMaxSize()) {
         ScrollableTabRow(
             selectedTabIndex = filters.indexOf(uiState.activeFilter),
@@ -53,7 +56,9 @@ fun OrderHistoryScreen(
                     text = {
                         Text(
                             text = filter.name.lowercase().replaceFirstChar { it.uppercase() },
-                            fontWeight = if (uiState.activeFilter == filter) FontWeight.Bold else FontWeight.Normal
+                            fontWeight = if (uiState.activeFilter == filter) FontWeight.Bold else FontWeight.Normal,
+                            fontSize = fixedTabFontSize,
+                            maxLines = 1
                         )
                     }
                 )

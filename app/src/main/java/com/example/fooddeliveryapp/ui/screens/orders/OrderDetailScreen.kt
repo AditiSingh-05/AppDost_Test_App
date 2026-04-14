@@ -52,6 +52,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -446,6 +447,7 @@ private fun ActionButtons(
     onReorder: () -> Unit
 ) {
     val isActive = order.status !in listOf(OrderStatus.DELIVERED, OrderStatus.CANCELLED)
+    val fixedButtonFontSize = with(LocalDensity.current) { 14.dp.toSp() }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (isActive) {
             Button(
@@ -455,7 +457,7 @@ private fun ActionButtons(
             ) {
                 Icon(Icons.Default.LocalShipping, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Track Order")
+                Text("Track Order", fontSize = fixedButtonFontSize, maxLines = 1)
             }
         }
         OutlinedButton(
@@ -464,7 +466,7 @@ private fun ActionButtons(
         ) {
             Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Reorder")
+            Text("Reorder", fontSize = fixedButtonFontSize, maxLines = 1)
         }
     }
 }
